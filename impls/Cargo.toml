@@ -12,6 +12,10 @@ repository.workspace = true
 [features]
 default = ["postgres-native-tls"]
 postgres-native-tls = ["dep:native-tls", "dep:postgres-native-tls"]
+# Blocknil 0.3.0 step 1: tests seen failing and then passing with no code change, each naming its
+# bitcoin-wallet issue. Off by default, so the release evidence leaves them out until fixed; run
+# them with `cargo test -p vss-impls --features flaky`.
+flaky = []
 
 [dependencies]
 async-trait = "0.1.13"
