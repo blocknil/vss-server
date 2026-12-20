@@ -893,7 +893,8 @@ mod tests {
 	}
 
 	// bitcoin-wallet#611: once failed with "connection closed" from the throwaway Postgres of the
-	// release evidence (2026-12-19). Compiled out, not #[ignore]d: the release runs this workspace
+	// release evidence (2026-12-19). The cause is unproven: it did not reproduce, and the evidence now
+	// keeps the Postgres log for the next red. Compiled out, not #[ignore]d: the release runs this workspace
 	// with --include-ignored and refuses a suite that reports an ignored test.
 	#[cfg(feature = "flaky")] // flaky (bitcoin-wallet#611): out of the release evidence until fixed
 	#[tokio::test]
