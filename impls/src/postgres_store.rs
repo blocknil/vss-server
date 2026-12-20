@@ -749,9 +749,10 @@ mod tests {
 	use crate::postgres_store::PostgresPlaintextBackend;
 	use api::define_kv_store_tests;
 	use api::kv_store::KvStore;
-	use api::types::{
-		DeleteObjectRequest, GetObjectRequest, KeyValue, ListKeyVersionsRequest, PutObjectRequest,
-	};
+	use api::types::{KeyValue, ListKeyVersionsRequest, PutObjectRequest};
+	// Only for the test compiled out behind `flaky` (bitcoin-wallet#611) below.
+	#[cfg(feature = "flaky")]
+	use api::types::{DeleteObjectRequest, GetObjectRequest};
 
 	use bytes::Bytes;
 	use tokio::sync::OnceCell;
